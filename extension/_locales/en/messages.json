@@ -1,0 +1,29 @@
+{
+  "extName": {
+    "message": "Propan Frame for YouTube™"
+  },
+  "productName": {
+    "message": "Propan Frame"
+  },
+  "extDescription": {
+    "message": "YouTube, with everything in its place. A consistent layout, card sizes and spacing."
+  },
+  "popupDescription": {
+    "message": "YouTube, with everything in its place."
+  },
+  "versionLabel": {
+    "message": "Version"
+  },
+  "sourceLabel": {
+    "message": "Source code"
+  },
+  "supportLabel": {
+    "message": "Support the project"
+  },
+  "unavailable": {
+    "message": "Unavailable"
+  },
+  "developerLabel": {
+    "message": "Developer"
+  }
+}

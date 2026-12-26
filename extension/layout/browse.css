@@ -1,0 +1,71 @@
+/* Propan YouTube — базовые browse-страницы (Home, Subscriptions, Feed) и skeleton */
+
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"]):not([data-propan-owner="channel"],[data-propan-owner="playlist"])
+  ytd-rich-grid-renderer:not([is-shorts-grid]) {
+  box-sizing: border-box !important;
+  width: var(--propan-content-width, 85%) !important;
+  max-width: var(--propan-content-width, 85%) !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"]):not([data-propan-owner="channel"],[data-propan-owner="playlist"])
+  ytd-rich-grid-renderer:not([is-shorts-grid]) > #header {
+  box-sizing: border-box !important;
+  width: var(--propan-grid-track-width, 100%) !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+}
+
+/* Синхронизация загрузочного skeleton главной страницы с расчётной сеткой */
+html[data-propan-active="true"] #home-container-skeleton #home-container-media {
+  box-sizing: border-box !important;
+  width: var(--propan-grid-track-width, var(--propan-content-width, 85%)) !important;
+  max-width: var(--propan-content-width, 85%) !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(var(--propan-grid-columns, 4), minmax(0, 1fr)) !important;
+  column-gap: var(--propan-grid-gap, 16px) !important;
+}
+
+html[data-propan-active="true"] #home-container-skeleton #home-container-media > .rich-grid-media-skeleton {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  flex: none !important;
+}
+
+/* Only the Playables catalogue has a compact grid of portrait covers.
+   Keep the native column count, cover ratio and incomplete last row. */
+html[data-propan-active="true"] ytd-browse[data-propan-owner="playables"][page-subtype="playables"]:not([hidden]):has(
+  > ytd-two-column-browse-results-renderer > #primary > ytd-rich-grid-renderer[is-compact-grid][style*="--ytd-rich-grid-mini-game-cards-per-row:"]
+  > #contents > ytd-rich-item-renderer[is-mini-game-card-shelf] > #content > ytd-mini-game-card-view-model
+) {
+  & > #header ytd-tabbed-page-header :is(#page-header, tp-yt-paper-tabs#tabs),
+  & > ytd-two-column-browse-results-renderer {
+    box-sizing: border-box !important;
+    width: var(--propan-content-width) !important;
+    max-width: 100% !important;
+    padding-inline: 0 !important;
+    margin-inline: auto !important;
+  }
+
+  & #primary > ytd-rich-grid-renderer[is-compact-grid] > #contents {
+    max-width: 100% !important;
+    column-gap: var(--propan-grid-gap) !important;
+
+    & > ytd-rich-item-renderer[is-mini-game-card-shelf] {
+      margin-inline: 0 !important;
+      width: calc((100% + var(--propan-grid-gap)) / var(--ytd-rich-grid-mini-game-cards-per-row) - var(--propan-grid-gap)) !important;
+
+      & .ytMiniGameCardViewModelTitle {
+        -webkit-line-clamp: unset;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+}

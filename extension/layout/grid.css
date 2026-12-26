@@ -1,0 +1,181 @@
+/* Propan YouTube — единый контракт обычных видеосеток (4 карточки на десктопе + адаптив) */
+
+html[data-propan-active="true"] ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"]) ytd-rich-grid-renderer:not([is-shorts-grid]) {
+  --ytd-rich-grid-items-per-row: var(--propan-grid-columns, 4) !important;
+  --ytd-rich-grid-item-margin: var(--propan-grid-gap, 16px) !important;
+  --ytd-rich-grid-gutter-margin: 0px !important;
+  --ytd-rich-grid-item-min-width: 0px !important;
+  --ytd-rich-grid-item-max-width: var(--propan-grid-card-max, 304px) !important;
+  --ytd-rich-grid-content-max-width: var(--propan-grid-track-width, var(--propan-content-width, 85%)) !important;
+}
+
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-rich-grid-renderer:not([is-shorts-grid]) > #contents {
+  box-sizing: border-box !important;
+  width: var(--propan-grid-track-width, 100%) !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+  column-gap: var(--propan-grid-gap, 16px) !important;
+}
+
+/* 001O: Адресное снятие искусственных обёрток рядов ytd-rich-grid-row внутри непрерывной сетки
+   обычных видео (при наличии в DOM); ytd-rich-section-renderer, Shorts и посты не затрагиваются */
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-rich-grid-renderer:not([is-shorts-grid])
+  > #contents
+  > ytd-rich-grid-row:has(> #contents > ytd-rich-item-renderer:not([is-post]):not([is-slim-media]):not([is-shorts-grid])),
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-rich-grid-renderer:not([is-shorts-grid])
+  > #contents
+  > ytd-rich-grid-row:has(> #contents > ytd-rich-item-renderer:not([is-post]):not([is-slim-media]):not([is-shorts-grid]))
+  > #contents {
+  display: contents !important;
+}
+
+/* 1.4.0 (DEF-G02): Сброс только горизонтальных нативных margin у карточек сетки (сохраняя margin-bottom),
+   чтобы [no-gutter-margins][is-in-first-column] YouTube (шаг 3) не сдвигал ряды при 4–6 колонках */
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-rich-grid-renderer:not([is-shorts-grid])
+  > #contents
+  > ytd-rich-item-renderer,
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-rich-grid-renderer:not([is-shorts-grid])
+  > #contents
+  > ytd-rich-grid-row
+  > #contents
+  > ytd-rich-item-renderer {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Разрешаем обычным карточкам выравниваться по числу колонок >= minimumGridCardWidth (220px) без зазорных скачков */
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-rich-grid-renderer:not([is-shorts-grid])
+  > #contents
+  > ytd-rich-item-renderer:not([is-post]):not([is-slim-media]):not([is-shorts-grid]):not([is-compact-grid]):not([is-game-card-shelf]):not([is-mini-game-card-shelf]):not([is-link-card-shelf]):not([is-expand-on-hover-card-shelf]):not([contains-lumiere-posters]),
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-rich-grid-renderer:not([is-shorts-grid])
+  > #contents
+  > ytd-rich-grid-row
+  > #contents
+  > ytd-rich-item-renderer:not([is-post]):not([is-slim-media]):not([is-shorts-grid]):not([is-compact-grid]):not([is-game-card-shelf]):not([is-mini-game-card-shelf]):not([is-link-card-shelf]):not([is-expand-on-hover-card-shelf]):not([contains-lumiere-posters]) {
+  box-sizing: border-box !important;
+  width: calc((100% - (var(--propan-grid-columns, 4) - 1) * var(--propan-grid-gap, 16px)) / var(--propan-grid-columns, 4)) !important;
+  min-width: 0 !important;
+  max-width: var(--propan-grid-card-max, 304px) !important;
+}
+
+/* Специальные полки (Shorts, посты, тематические секции) и continuation сохраняют полную ширину ряда */
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-rich-grid-renderer:not([is-shorts-grid])
+  > #contents
+  > ytd-rich-section-renderer,
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-rich-grid-renderer:not([is-shorts-grid])
+  > #contents
+  > ytd-continuation-item-renderer {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+
+/* «Новые» и карточки — соседи. До первой другой секции считаем занятые
+   колонки (максимум 8), чтобы шапка заканчивалась у последней карточки. */
+html[data-propan-active="true"] ytd-browse[data-propan-owner="subscriptions"][page-subtype="subscriptions"]:not([hidden])
+  ytd-rich-grid-renderer:not([is-shorts-grid]) > #contents
+  > ytd-rich-section-renderer:first-child:has(#subscribe-button a[href="/feed/channels"]):has(+ ytd-rich-item-renderer) {
+  &:not(:has(~ ytd-rich-item-renderer:nth-child(9 of :not([hidden])))) { --propan-new-columns: 7; }
+  &:not(:has(~ ytd-rich-item-renderer:nth-child(8 of :not([hidden])))) { --propan-new-columns: 6; }
+  &:not(:has(~ ytd-rich-item-renderer:nth-child(7 of :not([hidden])))) { --propan-new-columns: 5; }
+  &:not(:has(~ ytd-rich-item-renderer:nth-child(6 of :not([hidden])))) { --propan-new-columns: 4; }
+  &:not(:has(~ ytd-rich-item-renderer:nth-child(5 of :not([hidden])))) { --propan-new-columns: 3; }
+  &:not(:has(~ ytd-rich-item-renderer:nth-child(4 of :not([hidden])))) { --propan-new-columns: 2; }
+  &:not(:has(~ ytd-rich-item-renderer:nth-child(3 of :not([hidden])))) { --propan-new-columns: 1; }
+  > #content {
+    margin-inline: 0 auto;
+    width: min(100%, (100% + var(--propan-grid-gap)) / var(--propan-grid-columns) * var(--propan-new-columns, var(--propan-grid-columns)) - var(--propan-grid-gap));
+    container-type: inline-size;
+  }
+  @container (width < 400px) {
+    #title-container { height: auto; flex-wrap: wrap; }
+    #subscribe-button { margin-inline-start: auto; }
+    #subscribe-button, ytd-button-renderer { max-width: 100%; }
+  }
+}
+
+/* Раскрываемые видеополки внутри сетки. Шапка, разделитель и кнопка
+   следуют за карточками даже в неполном ряду. */
+html[data-propan-active="true"] ytd-browse[data-propan-owner]:not([hidden],[data-propan-owner="playables"])
+  ytd-rich-grid-renderer:not([is-shorts-grid]) > #contents > ytd-rich-section-renderer
+  > #content:has(> ytd-rich-shelf-renderer[has-expansion-button]:not([is-shorts], [has-chevron-buttons], [is-post], [is-slim-media])
+    #contents > ytd-rich-item-renderer > yt-lockup-view-model a:is([href^="/watch?"], [href^="/live/"])) {
+  margin-inline: 0;
+  #dismissible { width: fit-content; max-width: 100%; margin-inline-end: auto; }
+  #rich-shelf-header { margin-inline: 0; flex-wrap: wrap; }
+  #contents { margin-inline: 0; column-gap: var(--propan-grid-gap); }
+  #contents > ytd-rich-item-renderer {
+    margin-inline: 0;
+    /* Не переносим последнюю карточку из-за округления дробной ширины в Firefox. */
+    width: round(down, (var(--propan-grid-track-width) + var(--propan-grid-gap)) / var(--propan-grid-columns) - var(--propan-grid-gap), .1px);
+  }
+}
+
+/* 001N (DEF-06): Для остальных обычных видеополок меняем число колонок только при наличии >= 4 карточек. */
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-rich-grid-renderer:not([is-shorts-grid])
+  ytd-rich-shelf-renderer:not([is-shorts]):not([is-post]):not([is-slim-media]):not(:has(a[href^="/shorts/"])):has(#contents > ytd-rich-item-renderer:nth-child(4)) {
+  --ytd-rich-grid-items-per-row: var(--propan-grid-columns, 4) !important;
+  --ytd-rich-grid-item-margin: var(--propan-grid-gap, 16px) !important;
+  --ytd-rich-grid-item-min-width: 0px !important;
+  --ytd-rich-grid-item-max-width: var(--propan-grid-card-max, 304px) !important;
+}
+
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-rich-grid-renderer:not([is-shorts-grid])
+  ytd-rich-shelf-renderer:not([is-shorts]):not([is-post]):not([is-slim-media]):not(:has(a[href^="/shorts/"])):has(#contents > ytd-rich-item-renderer:nth-child(4))
+  ytd-rich-item-renderer:not([is-post]):not([is-slim-media]) {
+  min-width: 0 !important;
+  max-width: var(--propan-grid-card-max, 304px) !important;
+}
+
+/* Совместимые сетки плейлистов (ytd-grid-renderer на вкладках канала и в библиотеке) */
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-grid-renderer > #items.ytd-grid-renderer {
+  display: grid !important;
+  grid-template-columns: repeat(var(--propan-grid-columns, 4), minmax(0, 1fr)) !important;
+  column-gap: var(--propan-grid-gap, 16px) !important;
+  row-gap: 24px !important;
+  width: var(--propan-grid-track-width, 100%) !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}
+
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-grid-renderer > #items.ytd-grid-renderer > :not(ytd-continuation-item-renderer) {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"])
+  ytd-grid-renderer > #items.ytd-grid-renderer > ytd-continuation-item-renderer {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}

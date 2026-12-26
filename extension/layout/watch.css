@@ -1,0 +1,271 @@
+/* Propan YouTube — страница просмотра (ytd-watch-flexy) и инвариант плеера 16:9 */
+/* Browser fullscreen precedes the native Watch attribute and the coalesced
+   lifecycle update. Release ordinary layout at that browser boundary. */
+
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy:not([hidden]):not([fullscreen]) {
+  overflow-x: clip;
+}
+
+/* The initial native player lives directly under body before Watch mounts.
+   Share the final column calculations; native theater/shorts and narrow layouts
+   retain their own skeleton. Reserve the ordinary scrollbar gutter at this
+   boundary so the later scrollable Watch does not change the percentage base. */
+:root {
+  --propan-watch-columns-width: min(85%, calc(var(--propan-column-gap, 24px) + max(25vh, (100vh - 68px) * 0.8) * 16 / 9 / 0.65));
+  --propan-watch-primary-width: max(0px, calc((100% - var(--propan-column-gap, 24px)) * .65));
+}
+
+/* Leave the native breakpoint band to YouTube: its two-column decision uses
+   the available width after the scrollbar, not the full media-query width. */
+@media (min-width: 1024px) {
+  html[data-propan-page="watch"]:not(:fullscreen):has(> body > #player.skeleton.flexy:not(.theater):not(.full-window-mode):not(.shorts)) {
+    scrollbar-gutter: stable;
+  }
+
+  html[data-propan-page="watch"]:not(:fullscreen)
+    > body > #player.skeleton.flexy:not(.theater):not(.full-window-mode):not(.shorts) {
+    width: var(--propan-watch-columns-width) !important;
+    padding: var(--ytd-watch-flexy-top-padding, 12px) 0 0 !important;
+    margin-inline: auto !important;
+  }
+
+  html[data-propan-page="watch"]:not(:fullscreen)
+    > body > #player.skeleton.flexy:not(.theater):not(.full-window-mode):not(.shorts) > #player-wrap {
+    position: relative !important;
+    width: var(--propan-watch-primary-width) !important;
+    height: auto !important;
+    aspect-ratio: var(--propan-player-aspect-ratio);
+    margin: 0 !important;
+  }
+
+  html[data-propan-page="watch"]:not(:fullscreen)
+    > body > #player.skeleton.flexy:not(.theater):not(.full-window-mode):not(.shorts) > #player-wrap > :is(#player-api, #player-placeholder),
+  html[data-propan-page="watch"]:not(:fullscreen)
+    > body > #player.skeleton.flexy:not(.theater):not(.full-window-mode):not(.shorts) #movie_player {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* This empty bootstrap surface precedes the native player and its controls.
+     Its hqdefault image can flash before autoplay starts. Keep a continuous
+     black surface here; the player's own cued poster/play button stays native. */
+  html[data-propan-page="watch"]:not(:fullscreen)
+    > body > #player.skeleton.flexy:not(.theater):not(.full-window-mode):not(.shorts) > #player-wrap > #player-placeholder {
+    background-image: none !important;
+    background-color: #000 !important;
+  }
+}
+
+/* Native More anchors to this host, not the button inside it. Stretching the
+   host adds space below the button to YouTube's own 8px popup offset. */
+html[data-propan-page="watch"] ytd-watch-metadata #actions ytd-menu-renderer > #button-shape {
+  align-self: flex-start;
+}
+
+/* Native mode attributes establish standard Watch as soon as it mounts; do not
+   wait for the lifecycle's active gate while video is already playing.
+   Convert the height cap through 16:9 and the 65% primary share, equivalent to
+   computeGeometry. */
+html[data-propan-page="watch"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([theater]):not([fullscreen])
+  > #columns.ytd-watch-flexy {
+  box-sizing: border-box !important;
+  width: var(--propan-watch-columns-width) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: var(--propan-column-gap, 24px) !important;
+}
+
+html[data-propan-page="watch"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([theater]):not([fullscreen])
+  > #columns.ytd-watch-flexy::after {
+  display: none !important;
+  content: none !important;
+}
+
+html[data-propan-page="watch"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([theater]):not([fullscreen])
+  #primary.ytd-watch-flexy {
+  box-sizing: border-box !important;
+  flex: none !important;
+  width: var(--propan-watch-primary-width) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  padding-top: var(--ytd-watch-flexy-top-padding, 12px) !important;
+}
+
+html[data-propan-page="watch"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([theater]):not([fullscreen])
+  #secondary.ytd-watch-flexy {
+  box-sizing: border-box !important;
+  flex: none !important;
+  width: max(0px, calc((100% - var(--propan-column-gap, 24px)) * .35)) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  padding-top: var(--ytd-watch-flexy-top-padding, 12px) !important;
+  position: relative !important;
+  height: auto !important;
+}
+
+/* Одноколоночный стандартный режим на узкой рабочей области: согласованная полная ширина под нативный full-bleed плеер */
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy:not([is-two-columns_]):not([hidden]):not([theater]):not([fullscreen])
+  > #columns.ytd-watch-flexy {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy:not([is-two-columns_]):not([hidden]):not([theater]):not([fullscreen])
+  #primary.ytd-watch-flexy,
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy:not([is-two-columns_]):not([hidden]):not([theater]):not([fullscreen])
+  #secondary.ytd-watch-flexy {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  padding-inline: 16px !important;
+}
+
+/* Единая цепочка внешней рамки плеера 16:9 только в двухколоночном режиме (без искажения пропорций видеопотока) */
+html[data-propan-page="watch"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([theater]):not([fullscreen])
+  #player.ytd-watch-flexy,
+html[data-propan-page="watch"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([theater]):not([fullscreen])
+  #player-container-outer.ytd-watch-flexy {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+html[data-propan-page="watch"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([theater]):not([fullscreen])
+  #player-container-inner.ytd-watch-flexy {
+  position: relative !important;
+  width: 100% !important;
+  height: 0 !important;
+  padding-top: calc(100% / var(--propan-player-aspect-ratio, 1.7777777777777777)) !important;
+  overflow: hidden !important;
+}
+
+html[data-propan-page="watch"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([theater]):not([fullscreen])
+  #player-container.ytd-watch-flexy {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+html[data-propan-page="watch"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([theater]):not([fullscreen])
+  #ytd-player.ytd-watch-flexy,
+html[data-propan-page="watch"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([theater]):not([fullscreen])
+  #movie_player {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Согласование блока метаданных, описания и комментариев по ширине левой колонки */
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy:not([hidden]):not([fullscreen])
+  #below.ytd-watch-flexy,
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy:not([hidden]):not([fullscreen])
+  ytd-watch-metadata.ytd-watch-flexy,
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy:not([hidden]):not([fullscreen])
+  #comments.ytd-watch-flexy {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Theater режим: сохраняем нативный полноширинный плеер, центрируем колонки ниже */
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy[theater][is-two-columns_]:not([hidden]):not([fullscreen]):not([i-max-theater-mode])
+  > #columns.ytd-watch-flexy {
+  box-sizing: border-box !important;
+  width: var(--propan-content-width, 85%) !important;
+  min-width: 0 !important;
+  max-width: var(--propan-content-width, 85%) !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: var(--propan-column-gap, 24px) !important;
+}
+
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy[theater][is-two-columns_]:not([hidden]):not([fullscreen]):not([i-max-theater-mode])
+  > #columns.ytd-watch-flexy::after {
+  display: none !important;
+  content: none !important;
+}
+
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy[theater][is-two-columns_]:not([hidden]):not([fullscreen]):not([i-max-theater-mode])
+  #primary.ytd-watch-flexy {
+  box-sizing: border-box !important;
+  flex: 0 0 var(--propan-primary-width) !important;
+  width: var(--propan-primary-width) !important;
+  min-width: 0 !important;
+  max-width: var(--propan-primary-width) !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy[theater][is-two-columns_]:not([hidden]):not([fullscreen]):not([i-max-theater-mode])
+  #secondary.ytd-watch-flexy {
+  box-sizing: border-box !important;
+  flex: 0 0 var(--propan-secondary-width) !important;
+  width: var(--propan-secondary-width) !important;
+  min-width: 0 !important;
+  max-width: var(--propan-secondary-width) !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  position: relative !important;
+  height: auto !important;
+}
+
+/* Narrow single-column Watch: keep the native description and its expand control reachable. */
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy:not([is-two-columns_]):not([hidden]):not([theater]):not([fullscreen])
+  ytd-watch-metadata #description {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Native control has no visible outline in this narrow layout. */
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy:not([is-two-columns_]):not([hidden]):not([theater]):not([fullscreen])
+  ytd-watch-metadata #description-inline-expander #expand:focus-visible {
+  outline: 2px solid currentColor !important;
+  outline-offset: -2px;
+}

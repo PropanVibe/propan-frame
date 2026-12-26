@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "version": "1.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "icons": {
+    "16": "popup/assets/icon-16.png",
+    "32": "popup/assets/icon-32.png",
+    "48": "popup/assets/icon-48.png",
+    "96": "popup/assets/icon-96.png",
+    "128": "popup/assets/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "__MSG_productName__",
+    "default_icon": {
+      "16": "popup/assets/icon-16.png",
+      "32": "popup/assets/icon-32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "exclude_matches": [
+        "https://www.youtube.com/embed/*",
+        "https://www.youtube.com/live_chat*",
+        "https://www.youtube.com/tv*"
+      ],
+      "all_frames": false,
+      "run_at": "document_start",
+      "css": [
+        "layout/base.css",
+        "layout/browse.css",
+        "layout/grid.css",
+        "layout/channel.css",
+        "layout/lists.css",
+        "layout/watch.css",
+        "layout/related.css",
+        "layout/fullscreen.css",
+        "layout/panels.css",
+        "layout/profiles.css",
+        "layout/polish.css",
+        "layout/overlays.css"
+      ],
+      "js": [
+        "core/config.js",
+        "core/page-state.js",
+        "core/geometry.js",
+        "core/lifecycle.js",
+        "layout/player.js",
+        "layout/fullscreen.js",
+        "core/bootstrap.js",
+        "layout/watch-menu.js"
+      ]
+    }
+  ]
+}

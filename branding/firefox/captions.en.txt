@@ -1,0 +1,14 @@
+01-grid.png
+Four videos fit in a row instead of three at the same window width.
+
+02-watch.png
+Shorts and compact video recommendations sit beside the player.
+
+03-titles.png
+Smaller previews leave room for the full title of the first suggested video.
+
+04-search.png
+The sponsored thumbnail matches the width of the video thumbnails above and below it.
+
+05-channel.png
+The Videos and Shorts tabs use the same spacing between cards.

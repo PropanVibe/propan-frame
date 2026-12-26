@@ -1,0 +1,29 @@
+{
+  "extName": {
+    "message": "Propan Frame for YouTube™"
+  },
+  "productName": {
+    "message": "Propan Frame"
+  },
+  "extDescription": {
+    "message": "YouTube, где всё на своём месте. Согласованная компоновка, размеры карточек и отступы."
+  },
+  "popupDescription": {
+    "message": "YouTube, где всё на своём месте."
+  },
+  "versionLabel": {
+    "message": "Версия"
+  },
+  "sourceLabel": {
+    "message": "Исходный код"
+  },
+  "supportLabel": {
+    "message": "Поддержать проект"
+  },
+  "unavailable": {
+    "message": "Недоступно"
+  },
+  "developerLabel": {
+    "message": "Разработчик"
+  }
+}

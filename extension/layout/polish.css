@@ -1,0 +1,287 @@
+/* 001K. Narrowly scoped layout adapters. Ordinary Watch and guide untouched. */
+
+/* Native video carousels in Channel, You, subscriptions and Search: measure the scrollport, not the
+   page width or the width of the scrollable track. Preserve arrows and item order.
+   Match landscape yt-lockup-view-model carousels (including History items whose recent
+   entries are watched Shorts rendered as 16:9 lockups), while excluding vertical Shorts shelves. */
+html[data-propan-active="true"] ytd-browse:is([data-propan-owner="channel"],[data-propan-owner="you"],[data-propan-owner="subscriptions"]):not([hidden]) :is(yt-horizontal-list-renderer,ytd-horizontal-list-renderer):has(#items > :is(.lockup,yt-lockup-view-model,ytd-grid-video-renderer,ytd-video-renderer,ytd-rich-item-renderer) a:is([href^="/watch?"],[href^="/live/"])) #scroll-container,
+html[data-propan-active="true"] ytd-search:not([hidden]) ytd-shelf-renderer yt-horizontal-list-renderer:has(#items > ytd-grid-video-renderer a[href^="/watch?"]) #scroll-container,
+html[data-propan-active="true"] ytd-browse:is([data-propan-owner="you"],[data-propan-owner="subscriptions"]):not([hidden]) horizontal-shelf-view-model:has(.ytwHorizontalShelfViewModelItems > * > yt-lockup-view-model):not(:has(ytm-shorts-lockup-view-model,ytm-shorts-lockup-view-model-v2,shorts-lockup-view-model)) .ytwHorizontalShelfViewModelHorizontalContainer {
+  container-type: inline-size;
+  container-name: propan-video-shelf;
+  min-width: 0;
+  max-width: 100%;
+}
+/* Inline-size containment removes the scrollport's intrinsic flex width. */
+html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"]:not([hidden]) :is(yt-horizontal-list-renderer,ytd-horizontal-list-renderer):has(#items > :is(.lockup,yt-lockup-view-model,ytd-grid-video-renderer,ytd-video-renderer,ytd-rich-item-renderer) a:is([href^="/watch?"],[href^="/live/"])) #scroll-container,
+html[data-propan-active="true"] ytd-search:not([hidden]) ytd-shelf-renderer yt-horizontal-list-renderer:has(#items > ytd-grid-video-renderer a[href^="/watch?"]) #scroll-container {
+  width: 100%;
+}
+@container propan-video-shelf (min-width: 848px) {
+  :is(#items:is(.yt-horizontal-list-renderer,.ytd-horizontal-list-renderer), .ytwHorizontalShelfViewModelItems) { --propan-shelf-columns: 4; }
+}
+@container propan-video-shelf (632px <= width < 848px) {
+  :is(#items:is(.yt-horizontal-list-renderer,.ytd-horizontal-list-renderer), .ytwHorizontalShelfViewModelItems) { --propan-shelf-columns: 3; }
+}
+@container propan-video-shelf (416px <= width < 632px) {
+  :is(#items:is(.yt-horizontal-list-renderer,.ytd-horizontal-list-renderer), .ytwHorizontalShelfViewModelItems) { --propan-shelf-columns: 2; }
+}
+@container propan-video-shelf (width < 416px) {
+  :is(#items:is(.yt-horizontal-list-renderer,.ytd-horizontal-list-renderer), .ytwHorizontalShelfViewModelItems) { --propan-shelf-columns: 1; }
+}
+html[data-propan-active="true"] ytd-browse:is([data-propan-owner="channel"],[data-propan-owner="you"],[data-propan-owner="subscriptions"]):not([hidden]) :is(yt-horizontal-list-renderer,ytd-horizontal-list-renderer):has(#items > :is(.lockup,yt-lockup-view-model,ytd-grid-video-renderer,ytd-video-renderer,ytd-rich-item-renderer) a:is([href^="/watch?"],[href^="/live/"])) #scroll-container > #items
+  > :is(.lockup,yt-lockup-view-model,ytd-grid-video-renderer,ytd-video-renderer,ytd-rich-item-renderer),
+html[data-propan-active="true"] ytd-search:not([hidden]) ytd-shelf-renderer yt-horizontal-list-renderer:has(#items > ytd-grid-video-renderer a[href^="/watch?"]) #scroll-container > #items > ytd-grid-video-renderer,
+html[data-propan-active="true"] ytd-browse:is([data-propan-owner="you"],[data-propan-owner="subscriptions"]):not([hidden]) horizontal-shelf-view-model:has(.ytwHorizontalShelfViewModelItems > * > yt-lockup-view-model):not(:has(ytm-shorts-lockup-view-model,ytm-shorts-lockup-view-model-v2,shorts-lockup-view-model)) .ytwHorizontalShelfViewModelHorizontalContainer > .ytwHorizontalShelfViewModelItems
+  > * {
+  --propan-shelf-card: min(
+    var(--propan-shelf-card-max, 272px),
+    calc((100cqw - (var(--propan-shelf-columns, 4) - 1) * var(--propan-grid-gap, 16px)) / var(--propan-shelf-columns, 4))
+  );
+  box-sizing: border-box !important;
+  flex: 0 0 var(--propan-shelf-card) !important;
+  width: var(--propan-shelf-card) !important;
+  min-width: 0 !important;
+  max-width: var(--propan-shelf-card) !important;
+  margin-inline: 0 var(--propan-grid-gap, 16px) !important;
+  padding-inline: 0 !important;
+}
+/* Same item with native track gap: avoid counting spacing twice where supported.
+   Use item margins as spacing and set the track's gap to zero only for video rows. */
+html[data-propan-active="true"] ytd-browse:is([data-propan-owner="channel"],[data-propan-owner="you"],[data-propan-owner="subscriptions"]):not([hidden]) :is(yt-horizontal-list-renderer,ytd-horizontal-list-renderer) #scroll-container > #items:has(> :is(.lockup,yt-lockup-view-model,ytd-grid-video-renderer,ytd-video-renderer,ytd-rich-item-renderer) a:is([href^="/watch?"],[href^="/live/"])),
+html[data-propan-active="true"] ytd-search:not([hidden]) ytd-shelf-renderer yt-horizontal-list-renderer #scroll-container > #items:has(> ytd-grid-video-renderer a[href^="/watch?"]),
+html[data-propan-active="true"] ytd-browse:is([data-propan-owner="you"],[data-propan-owner="subscriptions"]):not([hidden]) horizontal-shelf-view-model:has(.ytwHorizontalShelfViewModelItems > * > yt-lockup-view-model):not(:has(ytm-shorts-lockup-view-model,ytm-shorts-lockup-view-model-v2,shorts-lockup-view-model)) .ytwHorizontalShelfViewModelHorizontalContainer > .ytwHorizontalShelfViewModelItems {
+  column-gap: 0 !important;
+}
+html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"]:not([hidden]) yt-horizontal-list-renderer #scroll-container > #items
+  > yt-lockup-view-model:has(a:is([href^="/watch?"],[href^="/live/"])) > .ytLockupViewModelHost,
+html[data-propan-active="true"] ytd-browse:is([data-propan-owner="channel"],[data-propan-owner="you"],[data-propan-owner="subscriptions"]):not([hidden]) :is(yt-horizontal-list-renderer,ytd-horizontal-list-renderer) #scroll-container > #items
+  > .lockup > yt-lockup-view-model,
+html[data-propan-active="true"] ytd-browse:is([data-propan-owner="you"],[data-propan-owner="subscriptions"]):not([hidden]) horizontal-shelf-view-model:has(.ytwHorizontalShelfViewModelItems > * > yt-lockup-view-model):not(:has(ytm-shorts-lockup-view-model,ytm-shorts-lockup-view-model-v2,shorts-lockup-view-model)) .ytwHorizontalShelfViewModelHorizontalContainer > .ytwHorizontalShelfViewModelItems
+  > * > yt-lockup-view-model {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Native grid thumbnails have a fixed height; keep landscape proportions as cards resize. */
+html[data-propan-active="true"] ytd-search:not([hidden]) ytd-shelf-renderer yt-horizontal-list-renderer #scroll-container > #items
+  > ytd-grid-video-renderer > #dismissible > ytd-thumbnail.ytd-grid-video-renderer {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+}
+
+/* 001O: Compact Family C alignment for horizontal video/playlist lists in /feed/you
+   (aligns thumbnail width to <= 256px Search reference instead of native ~309px). */
+html[data-propan-active="true"] ytd-browse[data-propan-owner="you"]:not([hidden]) yt-lockup-view-model
+  > :is(.ytLockupViewModelHorizontal, .yt-lockup-view-model--horizontal) {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: var(--propan-grid-gap, 16px) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+html[data-propan-active="true"] ytd-browse[data-propan-owner="you"]:not([hidden]) yt-lockup-view-model
+  > :is(.ytLockupViewModelHorizontal, .yt-lockup-view-model--horizontal)
+  > a:is(.ytLockupViewModelContentImage, .yt-lockup-view-model__content-image) {
+  box-sizing: border-box !important;
+  flex: 0 0 min(256px, var(--propan-search-thumb-width, 256px)) !important;
+  width: min(256px, var(--propan-search-thumb-width, 256px)) !important;
+  max-width: 256px !important;
+  min-width: 0 !important;
+  padding-inline: 0 !important;
+  margin-inline: 0 !important;
+}
+html[data-propan-active="true"] ytd-browse[data-propan-owner="you"]:not([hidden]) yt-lockup-view-model
+  > :is(.ytLockupViewModelHorizontal, .yt-lockup-view-model--horizontal)
+  > a:is(.ytLockupViewModelContentImage, .yt-lockup-view-model__content-image)
+  :is(yt-thumbnail-view-model, yt-collection-thumbnail-view-model) {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+html[data-propan-active="true"] ytd-browse[data-propan-owner="you"]:not([hidden]) yt-lockup-view-model
+  > :is(.ytLockupViewModelHorizontal, .yt-lockup-view-model--horizontal)
+  > :is(.ytLockupViewModelMetadata, .yt-lockup-view-model__metadata) {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  margin-inline: 0 !important;
+}
+
+/* Dedicated Shorts: separate opt-in styling gate, independent of Watch/Browse.
+   Limit the outer area and the anchored comments panel, not the actual video,
+   native vertical scroller, gestures, controls, or fullscreen. */
+@media (min-width: 1100px) {
+  html[data-propan-page="shorts"][data-propan-shorts-layout="true"] ytd-shorts:not([hidden]):not([fullscreen]) {
+    box-sizing: border-box !important;
+    width: var(--propan-content-width, 85%) !important;
+    max-width: var(--propan-content-width, 85%) !important;
+    margin-inline: auto !important;
+    min-width: 0 !important;
+  }
+  html[data-propan-page="shorts"][data-propan-shorts-layout="true"] ytd-shorts:not([hidden]):not([fullscreen])[anchored-panel-active] {
+    --anchored-panel-width: min(480px, calc(var(--propan-content-width) * 0.40));
+  }
+  html[data-propan-page="shorts"][data-propan-shorts-layout="true"] ytd-shorts:not([hidden]):not([fullscreen])
+    :is(.anchored-panel.ytd-shorts,#anchored-panel):not([hidden]) {
+    box-sizing: border-box !important;
+    max-width: min(480px, calc(var(--propan-content-width) * 0.40)) !important;
+    min-width: 0 !important;
+  }
+}
+
+/* Native viewport fitting can put the Shorts sort popup outside its clipped
+   comments column. Keep its native top and size, bounded by the own header. */
+@supports (right: anchor(--propan-shorts-comments-header right)) and (max-inline-size: anchor-size(--propan-shorts-comments-header width)) {
+  html[data-propan-page="shorts"][data-propan-shorts-layout="true"]
+    ytd-shorts:not([hidden]):not([fullscreen])
+    ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"][shorts-panel][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]
+    > #header > ytd-engagement-panel-title-header-renderer {
+    anchor-name: --propan-shorts-comments-header;
+  }
+
+  html[data-propan-page="shorts"][data-propan-shorts-layout="true"]
+    ytd-shorts:not([hidden]):not([fullscreen])
+    ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"][shorts-panel][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]
+    yt-sort-filter-sub-menu-renderer tp-yt-iron-dropdown {
+    left: auto !important;
+    right: anchor(--propan-shorts-comments-header right) !important;
+    max-inline-size: anchor-size(--propan-shorts-comments-header width) !important;
+  }
+}
+
+/* Legacy promoted video & sparkles ad layouts in Search without expensive [class*=] matching */
+html[data-propan-active="true"] ytd-search:not([hidden])
+  :is(ytd-promoted-video-renderer > #dismissible, ytd-promoted-sparkles-web-renderer > #root-container) {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: var(--propan-grid-gap, 16px) !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+html[data-propan-active="true"] ytd-search:not([hidden])
+  :is(ytd-promoted-video-renderer ytd-thumbnail, ytd-promoted-sparkles-web-renderer #thumbnail-container) {
+  box-sizing: border-box !important;
+  width: var(--propan-search-thumb-width, 256px) !important;
+  max-width: var(--propan-search-thumb-width, 256px) !important;
+  min-width: 0 !important;
+  flex: 0 0 var(--propan-search-thumb-width, 256px) !important;
+  margin-inline: 0 !important;
+}
+html[data-propan-active="true"] ytd-search:not([hidden])
+  :is(ytd-promoted-video-renderer .text-wrapper, ytd-promoted-sparkles-web-renderer #text-container) {
+  min-width: 0 !important;
+  flex: 1 1 0 !important;
+  margin-inline: 0 !important;
+}
+
+/* 001M (DEF-01): Search video ad lockups (ytd-search-pyv-renderer ->
+   video-display-compact-button-group-layout-view-model -> yt-lockup-view-model).
+   Normalize horizontal media slot to Search thumbnail width while preserving
+   all ad buttons, badges, metadata, links, and aspect ratio. */
+html[data-propan-active="true"] ytd-search:not([hidden])
+  :is(ytd-search-pyv-renderer, ytd-ad-slot-renderer, ad-slot-renderer, ytd-in-feed-ad-layout-renderer)
+  :is(video-display-compact-button-group-layout-view-model, yt-lockup-view-model)
+  :is(.ytLockupViewModelHorizontal, .yt-lockup-view-model--horizontal) {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: var(--propan-grid-gap, 16px) !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+html[data-propan-active="true"] ytd-search:not([hidden])
+  :is(ytd-search-pyv-renderer, ytd-ad-slot-renderer, ad-slot-renderer, ytd-in-feed-ad-layout-renderer)
+  :is(video-display-compact-button-group-layout-view-model, yt-lockup-view-model)
+  :is(.ytLockupViewModelHorizontal, .yt-lockup-view-model--horizontal)
+  > a:is(.ytLockupViewModelContentImage, .yt-lockup-view-model__content-image) {
+  box-sizing: border-box !important;
+  flex: 0 0 var(--propan-search-thumb-width, 256px) !important;
+  width: var(--propan-search-thumb-width, 256px) !important;
+  max-width: var(--propan-search-thumb-width, 256px) !important;
+  min-width: 0 !important;
+  padding-inline: 0 !important;
+  margin-inline: 0 !important;
+}
+html[data-propan-active="true"] ytd-search:not([hidden])
+  :is(ytd-search-pyv-renderer, ytd-ad-slot-renderer, ad-slot-renderer, ytd-in-feed-ad-layout-renderer)
+  :is(video-display-compact-button-group-layout-view-model, yt-lockup-view-model)
+  :is(.ytLockupViewModelHorizontal, .yt-lockup-view-model--horizontal)
+  > a:is(.ytLockupViewModelContentImage, .yt-lockup-view-model__content-image)
+  yt-thumbnail-view-model {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+html[data-propan-active="true"] ytd-search:not([hidden])
+  :is(ytd-search-pyv-renderer, ytd-ad-slot-renderer, ad-slot-renderer, ytd-in-feed-ad-layout-renderer)
+  :is(video-display-compact-button-group-layout-view-model, yt-lockup-view-model)
+  :is(.ytLockupViewModelHorizontal, .yt-lockup-view-model--horizontal)
+  > :is(.ytLockupViewModelMetadata, .yt-lockup-view-model__metadata) {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  margin-inline: 0 !important;
+}
+
+/* Keep the native Shorts comments panel and its controls within narrow viewports. */
+@media (max-width: 500px) {
+  html[data-propan-page="shorts"] ytd-shorts:not([hidden]):not([fullscreen])
+    :is(#anchored-panel, .anchored-panel.ytd-shorts):not([hidden]) {
+    max-width: calc(100vw - 16px) !important;
+    min-width: 0 !important;
+  }
+}
+
+/* The Shorts reel can still be 576px tall in a smaller native scrollport.
+   Move its action rail into the visible part of the slide. Transfer the
+   metadata shadow to its view model so the filter no longer anchors the
+   rail to the bottom of the slide. */
+@media (height < 640px), (width < 320px) {
+  html[data-propan-page="shorts"][data-propan-shorts-layout="true"]
+    ytd-shorts:not([hidden]):not([fullscreen]) :is(#shorts-container, ytd-shorts-carousel) {
+    container: propan-shorts-scrollport / scroll-state;
+  }
+
+  /* A partially scrolled native slide can be taller than its viewport. Its
+     native rail can enter at the bottom, so keep it in place after scrolling. */
+  @container propan-shorts-scrollport not scroll-state(scrollable: top) {
+    ytd-reel-player-overlay-renderer-cow
+      .ytReelPlayerOverlayViewModelMetadataContainer:has(> .ytReelPlayerOverlayViewModelHorizontalContainer > .ytReelPlayerOverlayViewModelActionsContainer > reel-action-bar-view-model.ytwReelActionBarViewModelHostDesktop) {
+      filter: none !important;
+    }
+
+    ytd-reel-player-overlay-renderer-cow
+      .ytReelPlayerOverlayViewModelMetadataContainerRounded:has(> .ytReelPlayerOverlayViewModelHorizontalContainer > .ytReelPlayerOverlayViewModelActionsContainer > reel-action-bar-view-model.ytwReelActionBarViewModelHostDesktop)
+      yt-reel-metapanel-view-model {
+      filter: drop-shadow(0 1px 4px rgb(0 0 0 / 30%));
+    }
+
+    ytd-reel-player-overlay-renderer-cow
+      .ytReelPlayerOverlayViewModelActionsContainer:has(> reel-action-bar-view-model.ytwReelActionBarViewModelHostDesktop) {
+      position: absolute !important;
+      inset-block: 8px auto !important;
+      align-items: start !important;
+      block-size: auto !important;
+      inset-inline: auto max(0px, calc(328px - 100vi)) !important;
+    }
+
+    ytd-reel-player-overlay-renderer-cow
+      .ytReelPlayerOverlayViewModelActionsContainer > reel-action-bar-view-model.ytwReelActionBarViewModelHostDesktop {
+      box-sizing: border-box;
+      max-block-size: max(0px, calc(100dvh - 88px));
+      padding: 4px;
+      overflow: auto;
+      overscroll-behavior-block: contain;
+      scrollbar-width: thin;
+      border-radius: 24px;
+      background: var(--yt-spec-base-background, Canvas);
+    }
+
+    ytd-reel-player-overlay-renderer-cow
+      .ytReelPlayerOverlayViewModelActionsContainer > reel-action-bar-view-model.ytwReelActionBarViewModelHostDesktop > * {
+      flex-shrink: 0;
+    }
+  }
+}

@@ -1,0 +1,122 @@
+:root {
+  color-scheme: light dark;
+  --secondary: #565762;
+  --divider: #e7e5e9;
+  background: #f7f6f8;
+  color: #201e25;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --secondary: #c0bec8;
+    --divider: #3c3b42;
+    background: #19191e;
+    color: #faf9fb;
+  }
+  #developer img { filter: invert(1); }
+}
+
+body {
+  width: 344px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+main {
+  box-sizing: border-box;
+  padding: 16px 12px 12px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  font-size: .875rem;
+}
+
+header {
+  margin: 0 12px .75rem;
+  text-align: center;
+}
+
+header img { display: block; margin: auto; }
+
+@media (resolution > 1dppx) {
+  header img { content: url("assets/icon-96.png"); }
+}
+
+h1 {
+  margin: .375rem 0;
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+
+p { margin: 0; }
+
+header p {
+  font-size: .9375rem;
+  color: var(--secondary);
+  text-wrap: balance;
+}
+
+.details {
+  container-type: inline-size;
+  padding: 12px;
+  background: light-dark(#fff, #26262c);
+  border-radius: 14px;
+  outline: 1px solid var(--divider);
+}
+
+.row:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .125rem .75rem;
+}
+
+@container (width < 14.5rem) {
+  .row > :first-child { flex-basis: 100%; }
+}
+
+#number {
+  padding-inline: .5em;
+  border-radius: .45em;
+  background: light-dark(#f9edf1, #482f3c);
+  color: light-dark(#803850, #ffc2d3);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.details > :not([hidden]) ~ * {
+  border-top: 1px solid var(--divider);
+  margin-top: .625rem;
+  padding-top: .625rem;
+}
+
+button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: inherit;
+  opacity: 1;
+}
+
+button + button { margin-top: .625rem; }
+
+button > :last-child, p.row > :first-child { color: var(--secondary); }
+
+#developer > :last-child {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  font-weight: 550;
+}
+
+@media (forced-colors: active) {
+  :root { --secondary: CanvasText; --divider: CanvasText; }
+  button:disabled { color: CanvasText; }
+}

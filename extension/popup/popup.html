@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="productName">Propan Frame</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main hidden>
+    <header>
+      <img src="assets/icon-48.png" width="48" height="48" alt="">
+      <h1 data-i18n="productName">Propan Frame</h1>
+      <p data-i18n="popupDescription">YouTube, with everything in its place.</p>
+    </header>
+    <div class="details">
+      <p class="row" id="version" hidden>
+        <span data-i18n="versionLabel">Version</span>
+        <span id="number" dir="ltr"></span>
+      </p>
+      <div id="actions" hidden>
+        <button class="row" type="button" disabled>
+          <span data-i18n="sourceLabel">Source code</span>
+          <span data-i18n="unavailable">Unavailable</span>
+        </button>
+        <button class="row" type="button" disabled>
+          <span data-i18n="supportLabel">Support the project</span>
+          <span data-i18n="unavailable">Unavailable</span>
+        </button>
+      </div>
+      <p class="row" id="developer">
+        <span data-i18n="developerLabel">Developer</span>
+        <span><img src="assets/propanvibe-symbol.svg" width="18" height="18" alt="">PropanVibe</span>
+      </p>
+    </div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

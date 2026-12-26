@@ -1,0 +1,141 @@
+/* Channel banner, tabs, grid and video shelves share the displayed collection track. */
+
+/* On Back the fixed header can retain its hidden, zero-width measurement
+   (plus rounding at zoom). Align only its contents until YouTube refits it.
+   Changing the fixed box itself interferes with native scroll restoration. */
+html[data-propan-active="true"]:dir(ltr) ytd-browse[data-propan-owner="channel"]:not([hidden])
+  ytd-tabbed-page-header tp-yt-app-header-layout > #wrapper > tp-yt-app-header#header[fixed] {
+  container: propan-channel-header / inline-size;
+  @container propan-channel-header (width < 1px) {
+    > #contentContainer {
+      width: var(--propan-available-width);
+      margin-inline-start: var(--propan-available-left);
+    }
+  }
+}
+
+html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"]:not([hidden]) ytd-tabbed-page-header #page-header-banner,
+html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"]:not([hidden]) ytd-tabbed-page-header #page-header,
+html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"]:not([hidden]) ytd-tabbed-page-header tp-yt-paper-tabs#tabs {
+  box-sizing: border-box !important;
+  width: var(--propan-grid-track-width, var(--propan-content-width, 85%)) !important;
+  max-width: var(--propan-grid-track-width, var(--propan-content-width, 85%)) !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"]:not([hidden]) ytd-tabbed-page-header #tabs-divider {
+  box-sizing: border-box !important;
+  width: var(--propan-grid-track-width, var(--propan-content-width, 85%)) !important;
+  max-width: var(--propan-grid-track-width, var(--propan-content-width, 85%)) !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+/* Size the tab strip including its native scroll buttons. Centering just
+   the inner scrollport would shift labels whenever one button appears. */
+html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"]:not([hidden])
+  ytd-tabbed-page-header tp-yt-paper-tabs#tabs > #tabsContainer {
+  min-width: 0;
+  flex: 1 1 0;
+  margin-inline: 0 !important;
+}
+
+html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"]:not([hidden]) ytd-two-column-browse-results-renderer {
+  box-sizing: border-box !important;
+  width: var(--propan-grid-track-width, var(--propan-content-width, 85%)) !important;
+  max-width: var(--propan-grid-track-width, var(--propan-content-width, 85%)) !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"]:not([hidden]) ytd-two-column-browse-results-renderer > #primary {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+
+html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"]:not([hidden]) ytd-rich-grid-renderer:not([is-shorts-grid]) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+
+/* Видеополки канала используют размеры обычной сетки; прокрутка остаётся нативной. */
+html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"]:not([hidden])
+  :is(yt-horizontal-list-renderer,ytd-horizontal-list-renderer) #scroll-container > #items:has(> :is(.lockup,yt-lockup-view-model,ytd-grid-video-renderer,ytd-video-renderer,ytd-rich-item-renderer) a:is([href^="/watch?"],[href^="/live/"])) {
+  --propan-shelf-columns: var(--propan-grid-columns, 4);
+  --propan-shelf-card-max: var(--propan-grid-card-max, 304px);
+}
+
+/* Gaming uses legacy horizontal lists alongside the normal channel grid. */
+html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"][page-subtype="channels"]:not([hidden]):has(ytd-horizontal-card-list-renderer[has-game-card] a[href="/gaming/games"]) {
+  ytd-carousel-item-renderer :is(ytd-default-promo-panel-renderer, ytd-default-promo-panel-renderer > #content) {
+    max-width: 100%;
+  }
+  ytd-horizontal-card-list-renderer #scroll-container > #items:has(> :is(ytd-grid-video-renderer,ytd-game-card-renderer,ytd-mini-game-card-view-model)) {
+    display: flex;
+    width: max-content;
+    /* YouTube advances by the item's border box, excluding flex gaps. */
+    > :is(ytd-grid-video-renderer,ytd-game-card-renderer,ytd-mini-game-card-view-model) {
+      padding-inline: 0;
+      &:not(:last-child) { padding-inline-end: var(--propan-grid-gap); }
+      width: var(--propan-shorts-card, calc((var(--propan-grid-track-width) + var(--propan-grid-gap)) / var(--propan-grid-columns) - var(--propan-grid-gap)));
+    }
+  }
+  ytd-grid-video-renderer > #dismissible > ytd-thumbnail {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  ytd-game-card-renderer :is(#game,ytd-game-details-renderer,yt-img-shadow) { width: 100%; }
+  ytd-game-details-renderer yt-img-shadow { height: auto; aspect-ratio: 21 / 29; }
+}
+
+/* The Music carousel paints both the promo and the details background.
+   Keep the native width on small screens: the 16:9 hero alone takes 818px. */
+@media (min-width: 1280px) {
+  html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"][page-subtype="music"]:not([hidden])
+    > #header > ytd-carousel-header-renderer {
+    box-sizing: border-box;
+    width: var(--propan-grid-track-width);
+    max-width: 100%;
+    margin-inline: auto;
+
+    /* On Posts the native column count can give the link a wider box. */
+    & ytd-default-promo-panel-renderer > #content {
+      max-width: 100%;
+    }
+  }
+}
+
+/* Rich shelves have half a gap on each edge, posts have none. */
+html[data-propan-active="true"] ytd-browse[data-propan-owner="channel"][page-subtype="music"]:not([hidden])
+  > #header ytd-carousel-header-renderer ytd-topic-channel-details-renderer {
+  box-sizing: border-box;
+  width: var(--propan-grid-track-width) !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+
+  &.grid-disabled {
+    padding-inline: calc(var(--propan-grid-gap) / 2);
+  }
+
+  /* Keep the action clear of the title when the track fits only one card. */
+  & #channel-header-container {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  & #channel-header-container > #subscribe-button {
+    position: static;
+    margin-inline: auto 0;
+  }
+}

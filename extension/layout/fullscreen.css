@@ -1,0 +1,118 @@
+/* The initial closed offset already exists before this adapter matches. Animate
+   that number, not translate's native `none`: attaching to an existing grid or
+   hydrating its cards must not start a closing animation from the open position. */
+@property --propan-rail-offset {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+/* Native fullscreen suggestions are a flat, eagerly populated grid (up to 18).
+   An external component, inline layout or an unfamiliar child keeps native CSS.
+   Keep the native cards, 24px side padding and 16px gaps. :has() also releases
+   the layout if the structure changes.
+   The player attribute belongs to the scoped wheel adapter. Native replacement
+   of the inner grid needs no observer, and teardown releases the entire layout. */
+html[data-propan-watch-mode="fullscreen"]:fullscreen:dir(ltr) ytd-watch-flexy[fullscreen]:not([hidden])
+  #movie_player.ytp-fullscreen.ytp-grid-scrollable:not(.ad-showing):not(.ended-mode)[data-propan-fullscreen-rail] >
+  .ytp-fullscreen-grid:has(> .ytp-fullscreen-grid-main-content > .ytp-fullscreen-grid-stills-container:not([style]) > a.ytp-modern-videowall-still.ytp-suggestion-set[href]):not(:has(> .ytp-fullscreen-grid-main-content > :not(.ytp-fullscreen-grid-stills-container), > .ytp-fullscreen-grid-main-content > .ytp-fullscreen-grid-stills-container ~ *, > .ytp-fullscreen-grid-main-content > .ytp-fullscreen-grid-stills-container > :not(a.ytp-modern-videowall-still.ytp-suggestion-set[href]))) {
+  --propan-fullscreen-controls-height: var(--yt-delhi-bottom-controls-height, 72px);
+  .ytp-big-mode > & {
+    --propan-fullscreen-controls-height: var(--yt-delhi-big-mode-bottom-controls-height, 96px);
+  }
+
+  /* Native gestures use a 70%-of-player range. Map their progress to this
+     panel's own height, with a stable bottom anchor across state switches. */
+  .ytp-grid-scrollable:not(.ended-mode) > & {
+    --propan-rail-progress: clamp(0, calc(var(--ytp-grid-scroll-percentage, 0) / .7), 1);
+    --propan-rail-offset: calc(1 - var(--propan-rail-progress));
+    top: auto !important;
+    bottom: 0 !important;
+    display: block !important;
+    visibility: hidden;
+    translate: 0 calc(var(--propan-rail-offset) * (100% - var(--ytp-grid-peek-height, 0px)));
+    /* Retarget clicks and early native state switches without a layout jump. */
+    transition: --propan-rail-offset 160ms ease-out, opacity .1s cubic-bezier(.4, 0, 1, 1), visibility 160ms linear !important;
+    @media (prefers-reduced-motion: reduce) {
+      --propan-rail-progress: 0;
+      transition: none !important;
+    }
+  }
+  /* Retain the box for exit motion, then exclude closed cards from focus and
+     hit testing. A visibility transition hides at its end and shows at start. */
+  .ytp-grid-scrollable:is(.ytp-fullscreen-grid-active, .ytp-grid-scrolling, .ytp-fullscreen-grid-peeking:not(.ytp-autohide)):not(.ended-mode) > & {
+    visibility: visible;
+  }
+  .ytp-grid-scrollable.ytp-fullscreen-grid-active:not(.ended-mode) > & {
+    --propan-rail-offset: var(--propan-rail-progress);
+    translate: 0 calc(var(--propan-rail-offset) * 100%);
+  }
+  /* Native keyboard peeking must reach its destination before focus scrolls
+     ancestors; otherwise the player itself can scroll to the moving card. */
+  .ytp-grid-scrollable:not(.ended-mode) > &:has(> .ytp-fullscreen-grid-main-content:focus-within) {
+    translate: none;
+    transition: none !important;
+  }
+  .ytp-grid-scrollable.ytp-fullscreen-grid-peeking.ytp-autohide:not(.ytp-grid-scrolling):not(.ended-mode) > & {
+    transition-duration: 160ms, 250ms, 160ms !important;
+    transition-timing-function: ease-out, cubic-bezier(0, 0, .2, 1), linear !important;
+  }
+
+  > .ytp-fullscreen-grid-main-content {
+    --propan-fullscreen-rail: horizontal;
+    container-type: inline-size;
+    position: relative !important;
+    pointer-events: auto; /* Native rows enable input, but their scrollport does not. */
+    box-sizing: border-box;
+    /* Reserve the native controls and 12px main-content top margin when text
+       cannot fit in one viewport. Only that case needs vertical scrolling. */
+    max-height: calc(100dvh - var(--propan-fullscreen-controls-height) - 12px);
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    scrollbar-width: auto !important;
+    @media (forced-colors: none) {
+      scrollbar-color: rgb(189 189 189 / .45) rgb(255 255 255 / .06);
+    }
+    padding-top: 8px; /* Room inside the scrollport for the native hover shadow. */
+    scroll-padding-inline: 24px;
+
+    > .ytp-fullscreen-grid-stills-container {
+      width: max-content !important;
+      justify-content: start !important;
+      grid-template-columns: none !important;
+      grid-template-rows: auto !important;
+      grid-auto-flow: column !important;
+      grid-auto-columns: calc((100cqw - 80px) / 3) !important;
+
+      > a {
+        height: auto !important;
+        /* The native 20px cap cuts this line off with text-only zoom. */
+        .ytp-modern-videowall-still-view-count-and-date-info {
+          max-height: none !important;
+        }
+      }
+    }
+  }
+}
+
+/* Keep YouTube's full-height gradient until the fade-out finishes. */
+@media (prefers-reduced-motion: no-preference) {
+  html:fullscreen:dir(ltr) #movie_player[data-propan-fullscreen-rail]:not(.ad-showing, .ended-mode) {
+    &.ytp-fullscreen-grid-active > .ytp-gradient-bottom {
+      transition: opacity 100ms linear;
+      @starting-style { opacity: 0; }
+    }
+    &.ytp-fullscreen-grid-peeking:not(.ytp-fullscreen-grid-active, .ytp-grid-scrolling) > .ytp-gradient-bottom {
+      display: block;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 100ms linear, visibility 100ms, height 0s 100ms, background-image 0s 100ms allow-discrete;
+    }
+  }
+}
+
+/* Synchronous auto-hide check only. Break inherited visibility at the
+   controls, with zero specificity so native hiding rules still win. */
+:where(.ytp-fullscreen-grid-buttons-container[data-propan-check-toggle]) {
+  visibility: visible;
+}

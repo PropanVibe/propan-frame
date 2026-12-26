@@ -1,0 +1,95 @@
+/* Propan YouTube — единый контракт рекомендаций в правой колонке (#secondary #related).
+   Скоупинг на [is-two-columns_] сохраняет нативную вертикальную сетку #related в одноколоночном режиме (< ~1016px). */
+
+html[data-propan-active="true"]:not(:fullscreen) ytd-watch-flexy[is-two-columns_]:not([hidden]):not([fullscreen]) #related {
+  --propan-related-thumb-base: clamp(
+    min(var(--propan-related-thumb-min, 168px), 42%),
+    var(--propan-related-thumb-ratio, 30%),
+    var(--propan-related-thumb-max, 200px)
+  );
+  /* Grow every accepted adapter together, including the narrow-width floor. */
+  --propan-related-thumb-w: calc(var(--propan-related-thumb-base) * 1.05);
+  --ytd-watch-compact-thumbnail-width: var(--propan-related-thumb-w) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([fullscreen])
+  #related
+  ytd-item-section-renderer {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Современные карточки lockup (camelCase и kebab-case), исключая рекламу и спецполки */
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([fullscreen])
+  #related
+  yt-lockup-view-model:not(ytd-ad-slot-renderer *, ytd-in-feed-ad-layout-renderer *, ytd-promoted-video-renderer *, ytd-compact-promoted-video-renderer *, ytd-reel-shelf-renderer *, grid-shelf-view-model *, yt-horizontal-list-renderer *) {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([fullscreen])
+  #related
+  yt-lockup-view-model:not(ytd-ad-slot-renderer *, ytd-in-feed-ad-layout-renderer *, ytd-promoted-video-renderer *, ytd-compact-promoted-video-renderer *, ytd-reel-shelf-renderer *, grid-shelf-view-model *, yt-horizontal-list-renderer *)
+  a:is(.ytLockupViewModelContentImage, .yt-lockup-view-model__content-image) {
+  box-sizing: content-box !important;
+  align-self: flex-start !important;
+  width: var(--propan-related-thumb-w) !important;
+  min-width: 0 !important;
+  max-width: var(--propan-related-thumb-w) !important;
+  flex: 0 0 var(--propan-related-thumb-w) !important;
+  height: auto !important;
+}
+
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([fullscreen])
+  #related
+  yt-lockup-view-model:not(ytd-ad-slot-renderer *, ytd-in-feed-ad-layout-renderer *, ytd-promoted-video-renderer *, ytd-compact-promoted-video-renderer *, ytd-reel-shelf-renderer *, grid-shelf-view-model *, yt-horizontal-list-renderer *)
+  yt-thumbnail-view-model {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([fullscreen])
+  #related
+  yt-lockup-view-model:not(ytd-ad-slot-renderer *, ytd-in-feed-ad-layout-renderer *, ytd-promoted-video-renderer *, ytd-compact-promoted-video-renderer *, ytd-reel-shelf-renderer *, grid-shelf-view-model *, yt-horizontal-list-renderer *)
+  :is(yt-lockup-metadata-view-model, .ytLockupViewModelMetadata, .yt-lockup-view-model__metadata) {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+}
+
+/* Компактная реклама Watch Next (inline 62.5%) и старые карточки рекомендаций */
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([fullscreen])
+  #related compact-landscape-no-button-layout-view-model
+  > .ytwCompactLandscapeNoButtonLayoutViewModelHostImageHoverOverlayContainer,
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([fullscreen])
+  #related
+  :is(ytd-compact-video-renderer, ytd-compact-playlist-renderer, ytd-compact-radio-renderer, ytd-compact-movie-renderer):not(ytd-ad-slot-renderer *, ytd-in-feed-ad-layout-renderer *, ytd-promoted-video-renderer *)
+  :is(ytd-thumbnail, ytd-playlist-thumbnail) {
+  align-self: flex-start !important;
+  width: var(--propan-related-thumb-w) !important;
+  min-width: 0 !important;
+  max-width: var(--propan-related-thumb-w) !important;
+  flex: 0 0 var(--propan-related-thumb-w) !important;
+  height: auto !important;
+}
+
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy[is-two-columns_]:not([hidden]):not([fullscreen])
+  #related
+  :is(ytd-compact-video-renderer, ytd-compact-playlist-renderer, ytd-compact-radio-renderer, ytd-compact-movie-renderer):not(ytd-ad-slot-renderer *, ytd-in-feed-ad-layout-renderer *, ytd-promoted-video-renderer *)
+  :is(.details, #details, .metadata) {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+}

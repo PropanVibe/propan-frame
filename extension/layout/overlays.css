@@ -1,0 +1,193 @@
+/* Masthead menus. YouTube owns visibility, focus and collision fallback. */
+ytd-popup-container {
+  /* Share the space below the later native masthead popup top (56px).
+     In very low viewports native fitting moves both panels toward 11px. */
+  --propan-masthead-popup-top: clamp(11px, calc(100dvh - 240px), var(--ytd-toolbar-height, 56px));
+  --propan-masthead-popup-space: max(0px, calc(100dvh - var(--propan-masthead-popup-top)));
+  --propan-masthead-popup-height: min(676px, var(--propan-masthead-popup-space), max(calc(var(--propan-masthead-popup-space) * 0.8), 240px));
+}
+
+/* The native account spinner is 300 x 713 and hides #header while loading.
+   A system menu is only Account with its own visible account header. Match
+   only direct children: a retained/covered main menu must not size submenus. */
+ytd-popup-container > tp-yt-iron-dropdown > #contentWrapper > ytd-multi-page-menu-renderer:is(
+  [menu-style="multi-page-menu-style-type-account"]:has(> #spinner:not([hidden])),
+  :is([menu-style="multi-page-menu-style-type-account"], [menu-style="multi-page-menu-style-type-system"]):has(> #header:not([hidden]) > ytd-active-account-header-renderer:not([hidden]))
+):not(:has(> #submenu:not([hidden]) > :not([hidden]))) {
+  box-sizing: border-box;
+  width: min(300px, max(0px, calc(100vw - 24px))) !important;
+  height: var(--propan-masthead-popup-height) !important;
+
+  > #spinner {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100%;
+  }
+
+  > #header > ytd-active-account-header-renderer {
+    padding-block: 12px;
+
+    #manage-account.ytd-active-account-header-renderer {
+      margin-block-start: 4px;
+    }
+  }
+
+  > #container > #sections > yt-multi-page-menu-section-renderer {
+    padding-block: 4px;
+
+    ytd-compact-link-renderer tp-yt-paper-item,
+    ytd-toggle-theme-compact-link-renderer {
+      height: auto;
+      min-height: 36px;
+    }
+  }
+}
+
+/* The transparent dropdown remainder must not intercept outside clicks.
+   Anchor the shell and the whole Account stack, including native submenus. */
+ytd-popup-container > tp-yt-iron-dropdown:has(
+  > #contentWrapper > ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-account"]:not([hidden]),
+  > #contentWrapper > ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-system"]:not([hidden]) > #header > ytd-active-account-header-renderer
+) {
+  bottom: 0;
+  pointer-events: none;
+
+  > #contentWrapper {
+    display: flex;
+    flex-direction: column;
+    max-height: min(100%, max(80%, 240px));
+
+    > ytd-multi-page-menu-renderer {
+      pointer-events: auto;
+    }
+  }
+}
+
+@supports (top: anchor(--propan-masthead bottom)) and (right: anchor(--propan-account-trigger right)) {
+  ytd-masthead {
+    anchor-name: --propan-masthead;
+  }
+
+  ytd-masthead #avatar-btn {
+    anchor-name: --propan-account-trigger;
+  }
+
+  @media (min-width: 360px) and (min-height: 320px) {
+    html:dir(ltr):has(ytd-masthead #avatar-btn:not([hidden])) ytd-popup-container > tp-yt-iron-dropdown:has(
+      > #contentWrapper > ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-account"]:not([hidden]),
+      > #contentWrapper > ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-system"]:not([hidden]) > #header > ytd-active-account-header-renderer
+    ) {
+      top: anchor(--propan-masthead bottom) !important;
+      left: auto !important;
+      right: max(12px, anchor(--propan-account-trigger right)) !important;
+    }
+  }
+
+  /* The native creation renderer identifies the popup even on a reused
+     host. Its own masthead button immediately precedes Notifications. Leave
+     room for the native 300px maximum plus the controls to its right. */
+  @media (min-width: 520px) and (min-height: 360px) {
+    ytd-masthead #buttons > :is(ytd-topbar-menu-button-renderer, ytd-button-renderer, yt-button-view-model):has(
+      + :is(ytd-notification-topbar-button-renderer, ytd-icon-badge-topbar-button-renderer)
+    ) button:not([hidden]) {
+      anchor-name: --propan-create-trigger;
+    }
+
+    html:dir(ltr):has(
+      ytd-masthead #buttons > :is(ytd-topbar-menu-button-renderer, ytd-button-renderer, yt-button-view-model):not([hidden])
+      + :is(ytd-notification-topbar-button-renderer, ytd-icon-badge-topbar-button-renderer)
+    )
+      ytd-popup-container > tp-yt-iron-dropdown:has(
+        > #contentWrapper > ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-creation"]:not([hidden])
+      ) {
+      top: anchor(--propan-masthead bottom) !important;
+      left: auto !important;
+      right: anchor(--propan-create-trigger right) !important;
+    }
+  }
+}
+
+/* An unfamiliar visible Comments child must keep the native popup size. */
+ytd-popup-container ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-notifications"]:not(:has(
+  ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-comments"]:not(
+    [hidden], [hidden] *,
+    ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-notifications"] > #submenu.ytd-multi-page-menu-renderer > *
+  )
+)) {
+  width: min(440px, max(0px, calc(100vw - 24px))) !important;
+  height: var(--propan-masthead-popup-height) !important;
+}
+
+/* The native Comments child has its own 480px width and 642px height.
+   Fit it to the Notifications scrollport and keep scrolling in its own container. */
+ytd-popup-container ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-notifications"]
+  > #submenu.ytd-multi-page-menu-renderer:has(> ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-comments"]) {
+  min-block-size: 0;
+  block-size: 100%;
+  min-inline-size: 0;
+
+  > ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-comments"] {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    block-size: 100%;
+
+    > #container.ytd-multi-page-menu-renderer {
+      min-block-size: 0;
+      min-inline-size: 0;
+    }
+
+    & :is(#sections.ytd-multi-page-menu-renderer, ytd-comments, ytd-comment-thread-renderer,
+      ytd-comment-view-model, ytd-comment-replies-renderer, #replies.ytd-comment-thread-renderer,
+      #main.ytd-comment-view-model, #content.ytd-expander) {
+      box-sizing: border-box;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+    }
+
+    & :is(#header-author.ytd-comment-view-model, #toolbar.ytd-comment-engagement-bar,
+      #toolbar.ytd-comment-action-buttons-renderer) {
+      flex-wrap: wrap;
+    }
+
+    /* Share the header row with the native 40px menu, without narrowing the text below. */
+    & #body.ytd-comment-view-model:has(> #main > #header):has(> #action-menu) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+
+      > #author-thumbnail {
+        grid-area: 1 / 1;
+      }
+
+      > #main {
+        grid-area: 1 / 2;
+
+        > #header {
+          box-sizing: border-box;
+          min-block-size: 28px;
+          padding-inline-end: 56px;
+        }
+      }
+
+      > #action-menu {
+        position: static;
+        grid-area: 1 / 2;
+        place-self: start end;
+        margin-block-start: -12px;
+      }
+    }
+
+    & :is(#author-text.ytd-comment-view-model, #published-time-text.ytd-comment-view-model,
+      #content-text.ytd-comment-view-model) {
+      max-inline-size: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+
+      & a {
+        white-space: inherit;
+        overflow-wrap: inherit;
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+/* Propan YouTube — панели правой колонки (#secondary): плейлист, Mix, очередь, live chat, расшифровка, главы */
+
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy:not([hidden]):not([fullscreen])
+  #secondary-inner {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy:not([hidden]):not([fullscreen])
+  #secondary
+  :is(
+    #chat-container,
+    #chat,
+    ytd-live-chat-frame,
+    #playlist,
+    ytd-playlist-panel-renderer,
+    #panels,
+    #inline-panels,
+    ytd-engagement-panel-section-list-renderer,
+    #donation-shelf
+  ) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy:not([hidden]):not([fullscreen])
+  #secondary
+  ytd-live-chat-frame iframe#chatframe {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Keep YouTube's choice of More. Even an enabled top button can be
+   invisible through an ancestor's stylesheet. Position the native lower
+   menu beside the 40px Close slot without hiding or revealing either host. */
+html[data-propan-active="true"]:not(:fullscreen)
+  ytd-watch-flexy:not([hidden]):not([fullscreen])
+  ytd-playlist-panel-renderer[collapsible]:not([collapsed]):not([hide-header-text]) {
+  #header-contents:has(> #header-top-row > #end-actions-in-header > #overflow-menu-top-row > ytd-menu-renderer button:enabled)
+    > #header-top-row {
+    align-items: flex-start;
+
+    > :is(#end-actions-in-header, #trailing-button) {
+      flex-shrink: 0;
+    }
+  }
+
+  &:not([move-three-dot-menu-to-top-row]) #header-contents:has(
+    > #header-top-row > #end-actions-in-header > #overflow-menu-top-row > ytd-menu-renderer button:enabled
+  ):has(> #header-top-row > #trailing-button:last-child):has(
+    > #playlist-actions > #end-actions > #overflow-menu > ytd-menu-renderer button:enabled
+  ) {
+    position: relative;
+
+    > #header-top-row > #trailing-button {
+      margin-inline-start: 40px;
+    }
+
+    > #playlist-actions > #end-actions > #overflow-menu {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 40px;
+    }
+  }
+}

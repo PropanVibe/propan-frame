@@ -1,0 +1,286 @@
+/* Propan YouTube — поиск и списочные страницы (Subscriptions list, History, Playlists, Playlist) */
+
+/* Поиск: ширина выбранного профиля */
+html[data-propan-active="true"] ytd-search:not([hidden]) {
+  box-sizing: border-box !important;
+  padding-inline: 0 !important;
+}
+
+html[data-propan-active="true"] ytd-search:not([hidden]) #header.ytd-search,
+html[data-propan-active="true"] ytd-search:not([hidden]) ytd-two-column-search-results-renderer {
+  box-sizing: border-box !important;
+  width: var(--propan-content-width, 85%) !important;
+  max-width: min(100%, var(--propan-content-width, 85%)) !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+html[data-propan-active="true"] ytd-search:not([hidden]) ytd-two-column-search-results-renderer > #primary {
+  min-width: 0 !important;
+  max-width: none !important;
+  flex: 1 1 0 !important;
+}
+
+/* Видеорезультаты поиска и сопоставимых списков (M Compact).
+   Вложенные видео полки не зависят от промежуточного renderer списка и его #items. */
+html[data-propan-active="true"]
+  ytd-search:not([hidden])
+  ytd-item-section-renderer > #contents
+  > ytd-video-renderer
+  > #dismissible > ytd-thumbnail.ytd-video-renderer,
+html[data-propan-active="true"]
+  ytd-search:not([hidden])
+  ytd-item-section-renderer > #contents > ytd-shelf-renderer
+  ytd-vertical-list-renderer > #items > ytd-video-renderer
+  > #dismissible > ytd-thumbnail.ytd-video-renderer,
+html[data-propan-active="true"]
+  ytd-search:not([hidden])
+  ytd-item-section-renderer > #contents > ytd-shelf-renderer
+  > #dismissible > #contents ytd-video-renderer
+  > #dismissible > ytd-thumbnail.ytd-video-renderer,
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"]):not([data-propan-owner="channel"],[data-propan-owner="playlist"])
+  ytd-item-section-renderer > #contents
+  > ytd-video-renderer
+  > #dismissible > ytd-thumbnail.ytd-video-renderer {
+  box-sizing: border-box !important;
+  width: var(--propan-search-thumb-width, 320px) !important;
+  min-width: 0 !important;
+  max-width: var(--propan-search-thumb-width, 320px) !important;
+  flex: 0 0 var(--propan-search-thumb-width, 320px) !important;
+  margin-right: 16px !important;
+}
+
+/* Каналы в результатах поиска: единый media slot без растяжения круглого аватара */
+html[data-propan-active="true"]
+  ytd-search:not([hidden])
+  ytd-item-section-renderer > #contents
+  > ytd-channel-renderer
+  #avatar-section.ytd-channel-renderer {
+  box-sizing: border-box !important;
+  width: var(--propan-search-thumb-width, 320px) !important;
+  min-width: 0 !important;
+  max-width: var(--propan-search-thumb-width, 320px) !important;
+  flex: 0 0 var(--propan-search-thumb-width, 320px) !important;
+  margin-right: 16px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+/* Современные карточки горизонтальные (плейлисты/миксы/видео lockup) в прямых результатах поиска */
+html[data-propan-active="true"]
+  ytd-search:not([hidden])
+  ytd-item-section-renderer > #contents
+  > yt-lockup-view-model
+  a:is(.ytLockupViewModelContentImage, .yt-lockup-view-model__content-image) {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  width: var(--propan-search-thumb-width, 320px) !important;
+  max-width: var(--propan-search-thumb-width, 320px) !important;
+  flex: 0 0 var(--propan-search-thumb-width, 320px) !important;
+  padding-inline: 0 !important;
+  margin-right: 16px !important;
+}
+
+html[data-propan-active="true"]
+  ytd-search:not([hidden])
+  ytd-item-section-renderer > #contents
+  > yt-lockup-view-model
+  yt-thumbnail-view-model {
+  width: 100% !important;
+  max-width: var(--propan-search-thumb-width, 320px) !important;
+}
+
+/* Совместимые горизонтальные рекламные карточки в поиске: согласование media slot с сохранением пропорций */
+html[data-propan-active="true"]
+  ytd-search:not([hidden])
+  ytd-item-section-renderer > #contents
+  > ytd-ad-slot-renderer
+  compact-landscape-no-button-layout-view-model
+  .ytwCompactLandscapeNoButtonLayoutViewModelHostImageHoverOverlayContainer {
+  box-sizing: border-box !important;
+  width: var(--propan-search-thumb-width, 320px) !important;
+  min-width: 0 !important;
+  max-width: var(--propan-search-thumb-width, 320px) !important;
+  flex: 0 0 var(--propan-search-thumb-width, 320px) !important;
+  margin-right: 0 !important;
+}
+
+html[data-propan-active="true"]
+  ytd-search:not([hidden])
+  ytd-item-section-renderer > #contents
+  > ytd-ad-slot-renderer
+  compact-landscape-no-button-layout-view-model
+  ad-image-view-model img {
+  object-fit: contain !important;
+}
+
+/* Списочные страницы (подписки list mode, история, библиотека плейлистов, понравившиеся, смотреть позже) */
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"]):not([data-propan-owner="channel"],[data-propan-owner="playlist"])
+  ytd-two-column-browse-results-renderer {
+  box-sizing: border-box !important;
+  width: var(--propan-content-width, 85%) !important;
+  max-width: var(--propan-content-width, 85%) !important;
+  margin-inline: auto !important;
+}
+
+html[data-propan-active="true"]
+  ytd-browse:where([data-propan-owner]):not([hidden],[data-propan-owner="playables"]):not([data-propan-owner="channel"],[data-propan-owner="playlist"])
+  ytd-two-column-browse-results-renderer > #primary {
+  min-width: 0 !important;
+  max-width: none !important;
+  flex: 1 1 0 !important;
+}
+
+/* History's native 441px management column was fixed to the viewport edge,
+   while its space was reserved inside the list. Keep both in the same frame. */
+html[data-propan-active="true"] ytd-browse[data-propan-owner="history"]:not([hidden])
+  ytd-two-column-browse-results-renderer[has-secondary-column-data] {
+  container: propan-history / inline-size;
+  --propan-history-controls: 441px;
+  display: flex !important;
+  flex-flow: row-reverse wrap !important;
+
+  > #primary {
+    box-sizing: border-box;
+    padding-inline-end: var(--propan-history-controls) !important;
+  }
+
+  > #secondary {
+    box-sizing: border-box;
+    width: var(--propan-history-controls) !important;
+    position: fixed !important;
+    inset-inline-end: calc((var(--propan-available-width) - var(--propan-content-width)) / 2) !important;
+    max-height: calc(100dvh - var(--ytd-toolbar-height, 56px));
+    overflow-y: auto;
+  }
+
+  @container propan-history (width < 920px) {
+    > #secondary, > #primary {
+      flex: 0 0 100% !important;
+      width: 100% !important;
+      position: static !important;
+      height: auto !important;
+      max-height: none;
+      padding-inline-end: 0 !important;
+    }
+  }
+}
+
+/* History dates follow the filter strip or the previous row's own margin.
+   The date already has 8px below its line box. Keep the carousel's scroll and arrow containers intact. */
+html[data-propan-active="true"] ytd-browse[data-propan-owner="history"]:not([hidden])
+  ytd-two-column-browse-results-renderer > #primary > ytd-section-list-renderer
+  > #contents > ytd-item-section-renderer {
+  > #header ytd-item-section-header-renderer #title {
+    padding-block-start: 8px;
+  }
+
+  > #header:has(ytd-item-section-header-renderer) ~ #contents > ytd-video-renderer:first-child {
+    margin-block-start: 8px;
+  }
+
+  > #contents > ytd-reel-shelf-renderer:first-child:not([hide-shelf-header]),
+  > #contents > ytd-shelf-renderer:first-child:has(yt-horizontal-list-renderer) > #dismissible {
+    > :is(#header, .grid-subheader) {
+      margin-block-start: 8px;
+    }
+
+    > #contents {
+      margin-block-start: var(--propan-grid-gap);
+    }
+  }
+}
+
+/* A playlist may switch to an inline native header independently of the
+   extension breakpoint. Reserve the sidebar only when it actually exists. */
+@container style(--propan-playlist-stacked) {
+  html[data-propan-active="true"] ytd-browse[data-propan-owner="playlist"]:not([hidden]) {
+    --propan-summary: clamp(360px, var(--propan-content-width) * .30, 400px);
+    --propan-list-inset: 0px;
+    box-sizing: border-box !important;
+    width: var(--propan-content-width) !important;
+    max-width: min(100%, var(--propan-content-width)) !important;
+    margin-inline: auto !important;
+
+    &:is([has-sidebar], [has-page-header-sidebar]) {
+      --propan-list-inset: calc(var(--propan-summary) + var(--propan-column-gap));
+    }
+
+    > :is(.page-header-sidebar, ytd-playlist-header-renderer, ytd-playlist-sidebar-renderer) {
+      left: calc(var(--propan-available-left) + (var(--propan-available-width) - var(--propan-content-width)) / 2) !important;
+      margin-left: 0 !important;
+      width: var(--propan-summary) !important;
+      box-sizing: border-box !important;
+
+      > .ytPageHeaderViewModelDisplayAsSidebar {
+        width: 100% !important;
+      }
+    }
+
+    > :is(#alerts, #alert-banner, ytd-two-column-browse-results-renderer) {
+      box-sizing: border-box !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-inline: var(--propan-list-inset) 0 !important;
+    }
+
+    > #alert-banner > yt-alert-with-actions-renderer {
+      margin-inline: 0 !important;
+      width: 100%;
+    }
+
+    ytd-two-column-browse-results-renderer > #primary {
+      min-width: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+
+      /* Leave the native index/drag slots inside the row alone. */
+      > yt-section-list-renderer > .ytSectionListRendererContents {
+        padding-inline: 0 !important;
+      }
+    }
+  }
+}
+
+@container style(--propan-playlist-stacked: 1) {
+  html[data-propan-active="true"] ytd-browse[data-propan-owner="playlist"]:not([hidden]) {
+    > :is(.page-header-sidebar, ytd-playlist-header-renderer, ytd-playlist-sidebar-renderer) {
+      position: static !important;
+      left: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      margin-bottom: 16px !important;
+    }
+
+    > :is(#alerts, #alert-banner, ytd-two-column-browse-results-renderer) {
+      padding-inline-start: 0 !important;
+    }
+  }
+}
+
+/* Allow full-sized labelled actions to move to a new row before ellipsizing.
+   Icon-only actions keep their intrinsic targets. */
+html[data-propan-active="true"] ytd-browse[data-propan-owner="playlist"]:not([hidden])
+  > :is(.page-header-sidebar, #header) .ytFlexibleActionsViewModelActionRow {
+  flex-wrap: wrap;
+  row-gap: 8px;
+
+  > .ytFlexibleActionsViewModelAction:has(.ytSpecButtonShapeNextButtonTextContent) {
+    flex-basis: max-content;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .ytSpecButtonShapeNextHost:has(.ytSpecButtonShapeNextButtonTextContent) {
+    height: auto;
+    min-height: 36px;
+  }
+
+  .ytSpecButtonShapeNextButtonTextContent {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,28 @@
+/* Propan YouTube — базовый геометрический контракт и дефолты переменных */
+:root {
+  --propan-available-left: 0px;
+  --propan-available-width: 100%;
+  --propan-content-width: 85%;
+  --propan-primary-width: calc((var(--propan-content-width) - 24px) * 0.65);
+  --propan-secondary-width: calc((var(--propan-content-width) - 24px) * 0.35);
+  --propan-player-width: var(--propan-primary-width);
+  --propan-player-height: calc(var(--propan-player-width) * 9 / 16);
+  --propan-column-gap: 24px;
+  --propan-grid-gap: 16px;
+  --propan-grid-columns: 4;
+  --propan-grid-card-max: 304px;
+  --propan-grid-track-width: 100%;
+  --propan-wide-list-max: 1600px;
+  --propan-playlist-stacked: 0;
+  --propan-player-aspect-ratio: 1.7777777777777777;
+  --propan-related-thumb-ratio: 30%;
+  --propan-related-thumb-min: 168px;
+  --propan-related-thumb-max: 200px;
+  --propan-search-thumb-max: 320px;
+  --propan-search-thumb-width: 320px;
+}
+
+/* Предотвращение лишнего горизонтального переполнения внутри активной рабочей области */
+html[data-propan-active="true"] #page-manager {
+  box-sizing: border-box;
+}
