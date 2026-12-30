@@ -1,8 +1,10 @@
 # ![Propan Frame](branding/banner.png)
 
-В ряду на YouTube помещается больше роликов, а рядом с плеером остаётся больше места для названий.
+<p align="center">На YouTube в ряд помещается больше роликов, а рядом с плеером остаётся больше места для названий.</p>
 
-[Скриншоты](#больше-места-для-названий) · [Установка](#установка) · [Данные](#данные) · [Разработка](#разработка) · [English](README.md)
+<p align="center">
+  <a href="https://addons.mozilla.org/firefox/addon/propan-frame-for-youtube/"><strong>Установить в Firefox</strong></a> &nbsp; · &nbsp; <a href="https://github.com/PropanVibe/propan-frame/releases/tag/v1.0">О версии 1.0</a> &nbsp; · &nbsp; <a href="README.md">English</a>
+</p>
 
 ## Больше места для названий
 
@@ -44,10 +46,21 @@ Shorts и компактные рекомендации расположены �
 
 ## Установка
 
-Версия 1.0 для Firefox Desktop 153+ и Chrome доступна для локальной проверки. В магазинах расширение пока не опубликовано.
+**Firefox для компьютера, версия 153 или новее.** Открой [Propan Frame на Firefox Add-ons](https://addons.mozilla.org/firefox/addon/propan-frame-for-youtube/) и нажми «Добавить в Firefox». Настраивать ничего не нужно.
 
 <details>
-<summary>Как загрузить расширение локально</summary>
+<summary>Chrome · ручная установка из исходников</summary>
+
+1. [Скачай исходники версии 1.0 в ZIP](https://github.com/PropanVibe/propan-frame/archive/refs/tags/v1.0.zip) и распакуй архив в постоянную папку.
+2. Открой `chrome://extensions` и включи **Режим разработчика**.
+3. Нажми **Загрузить распакованное расширение** и выбери папку `extension/` внутри распакованного проекта.
+
+Сохрани эту папку на диске. Обновлять расширение нужно вручную.
+
+</details>
+
+<details>
+<summary>Сборка и локальная проверка</summary>
 
 Выполни команды в корне проекта с Python 3.9 или новее. Для каждой сборки выбирай новые пути к ZIP. Упаковщик не перезаписывает существующие архивы.
 
@@ -57,8 +70,6 @@ python3 tools/package.py chrome dist/propan-frame-chrome.zip
 ```
 
 **Firefox.** Распакуй ZIP для Firefox. На странице `about:debugging#/runtime/this-firefox` нажми «Загрузить временное дополнение» и выбери распакованный `manifest.json`. Для постоянной установки нужна подпись Mozilla.
-
-**Chrome.** Открой `chrome://extensions`, включи режим разработчика и загрузи папку [extension/](extension/) из репозитория как распакованное расширение.
 
 </details>
 

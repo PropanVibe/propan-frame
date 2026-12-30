@@ -1,8 +1,10 @@
 # ![Propan Frame](branding/banner.png)
 
-See more videos per row on YouTube and read longer titles beside the player.
+<p align="center">See more videos per row on YouTube and read more of each title beside the player.</p>
 
-[Screenshots](#more-room-for-titles) · [Installation](#installation) · [Privacy](#privacy) · [Development](#development) · [Русский](README.ru.md)
+<p align="center">
+  <a href="https://addons.mozilla.org/firefox/addon/propan-frame-for-youtube/"><strong>Add to Firefox</strong></a> &nbsp; · &nbsp; <a href="https://github.com/PropanVibe/propan-frame/releases/tag/v1.0">Release notes for 1.0</a> &nbsp; · &nbsp; <a href="README.ru.md">Русский</a>
+</p>
 
 ## More room for titles
 
@@ -44,10 +46,21 @@ The gaps between cards stay the same when you switch tabs.
 
 ## Installation
 
-Version 1.0 for Firefox Desktop 153+ and Chrome is available for local testing. It is not yet available in the browser stores.
+**Firefox Desktop 153 or later.** Open [Propan Frame on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/propan-frame-for-youtube/) and click **Add to Firefox**. There’s nothing to configure.
 
 <details>
-<summary>Load the extension locally</summary>
+<summary>Chrome · manual installation from source</summary>
+
+1. [Download the 1.0 source ZIP](https://github.com/PropanVibe/propan-frame/archive/refs/tags/v1.0.zip) and extract it to a folder you can keep.
+2. Open `chrome://extensions` and enable **Developer mode**.
+3. Click **Load unpacked** and select the `extension/` folder inside the extracted project.
+
+Keep this folder in place. Updates are manual.
+
+</details>
+
+<details>
+<summary>Build and test locally</summary>
 
 Run these commands from the project root with Python 3.9 or later. Use new output paths for each build. The packager won’t overwrite an existing ZIP.
 
@@ -57,8 +70,6 @@ python3 tools/package.py chrome dist/propan-frame-chrome.zip
 ```
 
 **Firefox.** Extract the Firefox ZIP. At `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select the extracted `manifest.json`. Permanent installation requires Mozilla’s signature.
-
-**Chrome.** Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select the [extension/](extension/) folder in this repository.
 
 </details>
 
