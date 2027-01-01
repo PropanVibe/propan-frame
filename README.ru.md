@@ -85,6 +85,8 @@ python3 tools/package.py chrome dist/propan-frame-chrome.zip
 
 ---
 
+По вопросам работы расширения и использования символики [свяжитесь с разработчиком](https://propanvibe.github.io/#contact).
+
 Код и текст документации доступны по [лицензии MIT](LICENSE) · [Условия использования графики](BRANDING.md)
 
 Независимый проект PropanVibe без связи с Google и YouTube. YouTube — товарный знак Google LLC. [Правила Google](https://about.google/brand-resource-center/)

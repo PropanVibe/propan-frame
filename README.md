@@ -85,6 +85,8 @@ Run `./tools/validate.sh` with Node.js 20+ and Python 3.9+. Use `./tools/validat
 
 ---
 
+For feedback and permission requests, [contact the developer](https://propanvibe.github.io/#contact).
+
 Code and documentation text under the [MIT License](LICENSE) · [Logo and artwork terms](BRANDING.md)
 
 An independent project by PropanVibe. Not affiliated with Google or YouTube. YouTube is a trademark of Google LLC. [Google brand guidelines](https://about.google/brand-resource-center/)

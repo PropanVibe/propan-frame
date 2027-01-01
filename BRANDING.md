@@ -36,6 +36,8 @@ You may use, modify, sell and distribute the MIT-licensed software under its lic
 
 The right to illustrate a publication does not include using Propan Frame, PropanVibe or Propan names or logos as your identity on a fork, store listing, app, website, publisher profile, advertisement or merchandise. Do not imply official authorship, affiliation or endorsement. Any other use of the reserved assets requires prior written permission from the rights holder unless independently authorized.
 
+For written permission, [contact the developer](https://propanvibe.github.io/#contact).
+
 ## Other rights
 
 Accurate references to the original project and required copyright notices are distinct from product branding. Nothing here limits uses permitted by applicable law or rights granted separately, including applicable platform terms.
